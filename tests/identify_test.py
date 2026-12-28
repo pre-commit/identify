@@ -222,6 +222,13 @@ def test_tags_from_interpreter(interpreter, expected):
     assert identify.tags_from_interpreter(interpreter) == expected
 
 
+def test_tags_from_interpreter_returns_a_copy():
+    tags = identify.tags_from_interpreter('python3')
+    tags.add('corrupted')
+
+    assert identify.tags_from_interpreter('python3') == {'python3', 'python'}
+
+
 @pytest.mark.parametrize(
     ('data', 'expected'),
     (

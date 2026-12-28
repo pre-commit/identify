@@ -111,7 +111,7 @@ def tags_from_interpreter(interpreter: str) -> set[str]:
     # Try "python3.5.2" => "python3.5" => "python3" until one matches.
     while interpreter:
         if interpreter in interpreters.INTERPRETERS:
-            return interpreters.INTERPRETERS[interpreter]
+            return set(interpreters.INTERPRETERS[interpreter])
         else:
             interpreter, _, _ = interpreter.rpartition('.')
 
