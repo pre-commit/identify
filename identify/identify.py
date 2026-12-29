@@ -102,6 +102,10 @@ def tags_from_filename(path: str) -> set[str]:
         elif ext in extensions.EXTENSIONS_NEED_BINARY_CHECK:
             ret.update(extensions.EXTENSIONS_NEED_BINARY_CHECK[ext])
 
+    # Keep known extensions (e.g. .env.zip) ahead of dotenv variants.
+    if not ret and (filename == '.env' or filename.startswith('.env.')):
+        ret.update(extensions.EXTENSIONS['env'])
+
     return ret
 
 

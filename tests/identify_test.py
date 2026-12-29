@@ -197,6 +197,12 @@ def test_tags_from_path_plist_text(tmpdir):
         # Filename matches should still include extensions if applicable
         ('README.md', {'text', 'markdown', 'plain-text'}),
 
+        ('.env', {'text', 'dotenv'}),
+        ('config/.env.example', {'text', 'dotenv'}),
+        ('.env.development.local', {'text', 'dotenv'}),
+        ('.environment', set()),
+        ('.env.py', {'text', 'python'}),
+
         ('test.weird-unrecognized-extension', set()),
         ('test', set()),
         ('', set()),
