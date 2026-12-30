@@ -237,6 +237,7 @@ EXTENSIONS = {
     'rake': {'text', 'ruby'},
     'rb': {'text', 'ruby'},
     'resx': {'text', 'resx', 'xml'},
+    'rmd': {'text', 'rmarkdown'},
     'rng': {'text', 'xml', 'relax-ng'},
     'robot': {'text', 'robot'},
     'rs': {'text', 'rust'},
