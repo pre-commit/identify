@@ -20,6 +20,7 @@ def test_all_tags_includes_basic_ones():
     assert 'executable' in identify.ALL_TAGS
     assert 'text' in identify.ALL_TAGS
     assert 'socket' in identify.ALL_TAGS
+    assert 'fifo' in identify.ALL_TAGS
 
 
 @pytest.mark.parametrize(
@@ -69,6 +70,13 @@ def test_tags_from_path_socket():
             tags = identify.tags_from_path(socket_path)
 
     assert tags == {'socket'}
+
+
+@pytest.mark.skipif(not hasattr(os, 'mkfifo'), reason='no os.mkfifo')
+def test_tags_from_path_fifo(tmpdir):
+    fifo = tmpdir.join('fifo')
+    os.mkfifo(fifo.strpath)
+    assert identify.tags_from_path(fifo.strpath) == {'fifo'}
 
 
 def test_tags_from_path_broken_symlink(tmpdir):
